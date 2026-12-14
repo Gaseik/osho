@@ -4,6 +4,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import I18nProvider from "../components/I18nProvider";
 import Footer from "../components/Footer";
+import WhatsNewModal from "../components/WhatsNewModal";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -54,6 +55,7 @@ export default function RootLayout({
         <I18nProvider>
           <div className="flex-1 flex flex-col">{children}</div>
           <Footer />
+          <WhatsNewModal />
         </I18nProvider>
         <Analytics />
         <SpeedInsights />

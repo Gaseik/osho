@@ -693,5 +693,34 @@
       "title": "Reading Records | Zen Insight",
       "description": "View your reading records and past interpretations."
     }
+  },
+  "followUp": {
+    "title": "Want to go deeper?",
+    "subtitle": "Ask up to 3 follow-up questions about these cards",
+    "placeholder": "e.g. Should I reach out to them now?",
+    "send": "Send",
+    "drawAndAsk": "Draw a card & ask",
+    "drawAndAskHint": "\"Draw a card & ask\" draws one more card to help answer your question",
+    "remaining": "{{count}} follow-ups left",
+    "thinking": "Thinking...",
+    "readingCard": "Reading this card...",
+    "cardDrawn": "Drawn for this question",
+    "retry": "Try again",
+    "editQuestion": "Edit question",
+    "used": "You've used all follow-ups for this reading. Draw again to ask something new 🙏",
+    "suggestion1": "What should I focus on right now?",
+    "suggestion2": "When might things start to shift?",
+    "suggestion3": "What am I not seeing?",
+    "sectionTitle": "Follow-ups",
+    "cardPosition": "Follow-up card"
+  },
+  "whatsNew": {
+    "badge": "NEW",
+    "title": "You can now ask follow-ups",
+    "body": "After your reading, ask up to 3 follow-up questions about the same cards — or draw one more card to help answer.",
+    "screenshotAlt": "Follow-up questions screen",
+    "gotIt": "Got it",
+    "close": "Close",
+    "support": "This site is free and ad-free. If it helped you, a coffee keeps it going ☕"
   }
 }

@@ -693,5 +693,34 @@
       "title": "占卜紀錄 | 洞見",
       "description": "查看你的占卜紀錄與歷史解讀。"
     }
+  },
+  "followUp": {
+    "title": "想再深入問問？",
+    "subtitle": "針對這次的牌，還可以追問最多 3 次",
+    "placeholder": "例如：那我現在該主動聯絡他嗎？",
+    "send": "送出",
+    "drawAndAsk": "抽一張牌再問",
+    "drawAndAskHint": "「抽一張牌再問」會多抽一張牌，讓它一起回答你的問題",
+    "remaining": "還可追問 {{count}} 次",
+    "thinking": "正在思考...",
+    "readingCard": "正在解讀這張牌...",
+    "cardDrawn": "為這個問題抽到",
+    "retry": "再試一次",
+    "editQuestion": "修改問題",
+    "used": "這次的追問已經用完了。想問新的問題，可以重新抽牌 🙏",
+    "suggestion1": "我現在最該做的是什麼？",
+    "suggestion2": "這件事大概什麼時候會有變化？",
+    "suggestion3": "我有沒有忽略了什麼？",
+    "sectionTitle": "追問",
+    "cardPosition": "追問牌"
+  },
+  "whatsNew": {
+    "badge": "新功能",
+    "title": "現在可以追問了",
+    "body": "解讀完成後，可以針對同一次的牌再追問最多 3 次，也可以多抽一張牌，讓它一起回答你的問題。",
+    "screenshotAlt": "追問功能畫面",
+    "gotIt": "知道了，去試試",
+    "close": "關閉",
+    "support": "這個網站免費、沒有廣告。如果它對你有幫助，歡迎請我喝杯咖啡，支持它繼續走下去 ☕"
   }
 }
