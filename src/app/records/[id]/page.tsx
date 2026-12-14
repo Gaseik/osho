@@ -6,6 +6,7 @@ import { sendGAEvent } from "@next/third-parties/google";
 import { useTranslation } from "react-i18next";
 import { getCardDataLang, getSpreadLang } from "../../../i18n/config";
 import Link from "next/link";
+import { Layers } from "lucide-react";
 import LanguageSwitcher from "../../../components/LanguageSwitcher";
 import CardSpreadLayout from "../../../components/CardSpreadLayout";
 import StaticCard from "../../../components/StaticCard";
@@ -14,6 +15,7 @@ import MarkdownReading from "../../../components/MarkdownReading";
 import { POSITION_LABELS, SPREAD_LAYOUTS, type SpreadLayout } from "../../../data/spreads";
 import { CARD_DETAILS, type Card } from "../../../data/cards";
 import { allTarotCards } from "../../../data/tarot-cards";
+import { getTarotCardDisplayName } from "../../../data/tarot-i18n";
 import { TAROT_SPREADS } from "../../../data/tarot-spreads";
 import {
   getRecords,
@@ -231,6 +233,50 @@ export default function RecordDetailPage() {
             </div>
             <div className="text-sm leading-relaxed">
               <MarkdownReading content={record.aiReading} />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Follow-up questions */}
+      {record.followUps && record.followUps.length > 0 && (
+        <div className="w-full max-w-[500px] animate-fadeUp mt-4">
+          <div className="bg-white/[0.03] rounded-xl border border-zen-gold/20 p-5">
+            <div className="text-[11px] text-zen-gold/50 mb-4 tracking-wider">
+              {t("followUp.sectionTitle")}
+            </div>
+            <div className="flex flex-col gap-5">
+              {record.followUps.map((f, i) => {
+                const cardName = f.card
+                  ? isTarot
+                    ? getTarotCardDisplayName({ id: f.card.id, name: { en: f.card.name, zh: f.card.nameZh } }, i18n.language)
+                    : t(`cards.${f.card.id}`)
+                  : null;
+                const reversed = isTarot && f.card?.meaning === "Reversed";
+                return (
+                  <div key={i} className="flex flex-col gap-2">
+                    <div className="self-end max-w-[85%] rounded-2xl rounded-br-md bg-zen-gold/[0.1] border border-zen-gold/20
+                                    px-3.5 py-2 text-sm text-white/85 leading-relaxed whitespace-pre-wrap break-words">
+                      {f.question}
+                    </div>
+                    {cardName && (
+                      <div className="flex items-center gap-1.5 text-xs text-white/45 tracking-wide">
+                        <Layers size={12} strokeWidth={1.75} aria-hidden />
+                        <span>{t("followUp.cardDrawn")}</span>
+                        <span className="text-zen-gold/80">{cardName}</span>
+                        {isTarot && (
+                          <span className={reversed ? "text-purple-400/70" : "text-zen-gold/60"}>
+                            {" "}{reversed ? `${t("tarot.reversed")} ▼` : `${t("tarot.upright")} ▲`}
+                          </span>
+                        )}
+                      </div>
+                    )}
+                    <div className="text-sm leading-relaxed">
+                      <MarkdownReading content={f.answer} />
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>

@@ -3,18 +3,23 @@
 import { useRef, useEffect, useState, useCallback } from "react";
 import { sendGAEvent } from "@next/third-parties/google";
 import { useTranslation } from 'react-i18next';
-import { Card } from "../data/cards";
+import { Card, CARDS } from "../data/cards";
 import { Spread, SPREAD_LAYOUTS } from "../data/spreads";
 import FlipCard from "./FlipCard";
 import CardSpreadLayout from "./CardSpreadLayout";
 import StructuredReading from "./StructuredReading";
 import DonationPrompt from "./DonationPrompt";
 import DonationToast from "./DonationToast";
+import FollowUpSection from "./FollowUpSection";
+import CardFace from "./CardFace";
 import {
   saveRecord,
+  updateRecord,
   generateId,
+  toRecordFollowUps,
   type DivinationCard,
 } from "../utils/divinationRecords";
+import type { FollowUpContext, FollowUpDrawnCard, FollowUpTurn } from "../utils/followUp";
 import { getUserProfile } from "../utils/userProfile";
 import {
   parseReadingError,
@@ -51,6 +56,8 @@ interface ResultPhaseProps {
   deckType?: "osho" | "tarot";
   /** Which card indices are reversed (tarot only) */
   reversedIndices?: boolean[];
+  /** Draw a card for a follow-up question; defaults to the Osho deck */
+  drawFollowUpCard?: (excludeIds: number[]) => FollowUpDrawnCard;
 }
 
 export default function ResultPhase({
@@ -70,6 +77,7 @@ export default function ResultPhase({
   customLayout,
   deckType,
   reversedIndices,
+  drawFollowUpCard,
 }: ResultPhaseProps) {
   const { t, i18n } = useTranslation();
   const resultRef = useRef<HTMLDivElement>(null);
@@ -78,6 +86,9 @@ export default function ResultPhase({
   const [revealed, setRevealed] = useState(false);
   const [question, setQuestion] = useState("");
   const [saved, setSaved] = useState(false);
+  // A ref, not state: a follow-up can finish streaming after the user saves
+  const savedIdRef = useRef<string | null>(null);
+  const [followUps, setFollowUps] = useState<FollowUpTurn[]>([]);
 
   // AI reading state
   const [aiState, setAiState] = useState<AiState>("idle");
@@ -121,6 +132,69 @@ export default function ResultPhase({
     return t('result.promptTemplate', { spreadName, cards: cardsText });
   };
 
+  // Request body for /api/reading; tarot supplies its own builder
+  const getApiBody = (): Record<string, unknown> => {
+    if (buildApiBody) return buildApiBody();
+    const labels = getSpreadLabels(spread.id);
+    const spreadName = t(`spread.${spread.id}`);
+    const cards = drawn.map((c, i) => ({
+      position: labels[i],
+      nameZh: c.nameZh,
+      nameEn: c.name,
+      meaningZh: c.keywordsZh.join("、"),
+      meaningEn: c.keywords.join(", "),
+    }));
+    const userProfile = getUserProfile();
+    return {
+      spread: spreadName,
+      spreadId: spread.id,
+      cards,
+      locale: i18n.language,
+      ...(userProfile && { userProfile }),
+      ...(topic && { topic }),
+      ...(description && { description }),
+    };
+  };
+
+  const getFollowUpContext = (): FollowUpContext => {
+    const body = getApiBody();
+    return {
+      deckType: deckType ?? "osho",
+      spread: String(body.spread ?? ""),
+      spreadId: spread.id,
+      cards: (body.cards as FollowUpContext["cards"]) ?? [],
+      topic: typeof body.topic === "string" ? body.topic : undefined,
+      description: typeof body.description === "string" ? body.description : undefined,
+      userProfile: body.userProfile,
+    };
+  };
+
+  // Osho default: any card not on the table and not drawn by an earlier follow-up
+  const drawOshoFollowUpCard = (excludeIds: number[]): FollowUpDrawnCard => {
+    const used = new Set([...drawn.map((c) => c.id), ...excludeIds]);
+    const pool = CARDS.filter((c) => !used.has(c.id));
+    const card = pool[Math.floor(Math.random() * pool.length)];
+    return {
+      id: card.id,
+      name: t(`cards.${card.id}`),
+      info: {
+        position: t("followUp.cardPosition"),
+        nameZh: card.nameZh,
+        nameEn: card.name,
+        meaningZh: card.keywordsZh.join("、"),
+        meaningEn: card.keywords.join(", "),
+      },
+      record: { id: card.id, name: card.name, nameZh: card.nameZh, meaning: card.keywords.join(", ") },
+      renderFace: () => <CardFace card={card} small />,
+    };
+  };
+
+  const handleFollowUpsChange = (turns: FollowUpTurn[]) => {
+    setFollowUps(turns);
+    // Already saved: keep the record in step with the conversation
+    if (savedIdRef.current) updateRecord(savedIdRef.current, { followUps: toRecordFollowUps(turns) });
+  };
+
   const handleAiReading = useCallback(async () => {
     setAiState("loading");
     setAiText("");
@@ -128,31 +202,7 @@ export default function ResultPhase({
     setShowPrompt(false);
     setShowPromptLink(false);
 
-    // Use custom body builder if provided (for tarot)
-    let apiBody: Record<string, unknown>;
-    if (buildApiBody) {
-      apiBody = buildApiBody();
-    } else {
-      const labels = getSpreadLabels(spread.id);
-      const spreadName = t(`spread.${spread.id}`);
-      const cards = drawn.map((c, i) => ({
-        position: labels[i],
-        nameZh: c.nameZh,
-        nameEn: c.name,
-        meaningZh: c.keywordsZh.join("、"),
-        meaningEn: c.keywords.join(", "),
-      }));
-      const userProfile = getUserProfile();
-      apiBody = {
-        spread: spreadName,
-        spreadId: spread.id,
-        cards,
-        locale: i18n.language,
-        ...(userProfile && { userProfile }),
-        ...(topic && { topic }),
-        ...(description && { description }),
-      };
-    }
+    const apiBody = getApiBody();
 
     try {
       const response = await fetch("/api/reading", {
@@ -241,8 +291,9 @@ export default function ResultPhase({
         ? (reversedIndices?.[i] ? "Reversed" : "Upright")
         : c.keywords.join(", "),
     }));
+    const id = generateId();
     saveRecord({
-      id: generateId(),
+      id,
       spreadId: spread.id,
       spreadName: (spread as { name?: string }).name ?? spread.id,
       spreadNameEn: (spread as { nameEn?: string }).nameEn ?? spread.id,
@@ -253,8 +304,10 @@ export default function ResultPhase({
       review: "",
       reviewedAt: null,
       deckType,
+      ...(followUps.length > 0 && { followUps: toRecordFollowUps(followUps) }),
     });
     setSaved(true);
+    savedIdRef.current = id;
     sendGAEvent("event", "save_reading", { spread_type: spread.id });
   };
 
@@ -424,6 +477,16 @@ export default function ResultPhase({
               </button>
             </div>
           </div>
+        )}
+
+        {/* Follow-up questions about this reading */}
+        {aiState === "done" && aiText && (
+          <FollowUpSection
+            context={getFollowUpContext()}
+            reading={aiText}
+            drawCard={drawFollowUpCard ?? drawOshoFollowUpCard}
+            onTurnsChange={handleFollowUpsChange}
+          />
         )}
 
         {/* "Or copy prompt" link - fades in after 3s or on error/done */}

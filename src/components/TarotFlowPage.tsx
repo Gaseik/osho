@@ -16,6 +16,7 @@ import { TAROT_SPREAD_DETAILS } from "../data/tarot-spread-details";
 import { shuffle, type Card } from "../data/cards";
 import type { SpreadLayout } from "../data/spreads";
 import { getUserProfile } from "../utils/userProfile";
+import type { FollowUpDrawnCard } from "../utils/followUp";
 import {
   parseReadingError,
   readingErrorMessageKey,
@@ -496,6 +497,33 @@ export default function TarotFlowPage() {
       ...(selectedCategory === "fortune" && { fortuneMode: true }),
     };
   }, [spread, drawn, reversedStates, sLang, selectedSpreadId, i18n.language, question, t, getPositionLabels, validationCards, validationText]);
+
+  // Follow-up card: any tarot card not on the table, random orientation
+  const drawFollowUpCard = (excludeIds: number[]): FollowUpDrawnCard => {
+    const used = new Set([...drawn.map((c) => c.id), ...excludeIds]);
+    const pool = allTarotCards.filter((c) => !used.has(c.id));
+    const card = pool[Math.floor(Math.random() * pool.length)];
+    const isReversed = Math.random() < 0.5;
+    return {
+      id: card.id,
+      name: getTarotCardDisplayName(card, i18n.language),
+      reversed: isReversed,
+      info: {
+        position: t("followUp.cardPosition"),
+        nameZh: `${card.name.zh}${isReversed ? "（逆位）" : "（正位）"}`,
+        nameEn: `${card.name.en} (${isReversed ? "Reversed" : "Upright"})`,
+        meaningZh: isReversed ? card.reversed.zh : card.upright.zh,
+        meaningEn: isReversed ? card.reversed.en : card.upright.en,
+      },
+      record: {
+        id: card.id,
+        name: card.name.en,
+        nameZh: card.name.zh,
+        meaning: isReversed ? "Reversed" : "Upright",
+      },
+      renderFace: () => <TarotCardFace card={card} reversed={isReversed} small />,
+    };
+  };
 
   const handleCopyPrompt = useCallback(() => {
     if (!spread) return;
@@ -1001,6 +1029,7 @@ export default function TarotFlowPage() {
           customLayout={TAROT_LAYOUTS[selectedSpreadId!]}
           deckType="tarot"
           reversedIndices={reversedStates}
+          drawFollowUpCard={drawFollowUpCard}
         />
       )}
     </div>

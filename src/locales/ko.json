@@ -693,5 +693,34 @@
       "title": "리딩 기록 | 젠 인사이트",
       "description": "리딩 기록과 과거 해석을 확인하세요."
     }
+  },
+  "followUp": {
+    "title": "더 깊이 물어볼까요?",
+    "subtitle": "이번 카드에 대해 최대 3번까지 더 질문할 수 있어요",
+    "placeholder": "예: 지금 먼저 연락해도 될까요?",
+    "send": "보내기",
+    "drawAndAsk": "한 장 뽑고 묻기",
+    "drawAndAskHint": "'한 장 뽑고 묻기'는 카드를 한 장 더 뽑아 질문에 함께 답해요",
+    "remaining": "{{count}}번 더 질문할 수 있어요",
+    "thinking": "생각하는 중...",
+    "readingCard": "이 카드를 읽는 중...",
+    "cardDrawn": "이 질문을 위해 뽑은 카드",
+    "retry": "다시 시도",
+    "editQuestion": "질문 수정",
+    "used": "이번 리딩의 추가 질문을 모두 사용했어요. 새 질문은 카드를 다시 뽑아 주세요 🙏",
+    "suggestion1": "지금 가장 집중해야 할 것은?",
+    "suggestion2": "언제쯤 상황이 바뀔까요?",
+    "suggestion3": "내가 놓치고 있는 건 뭘까요?",
+    "sectionTitle": "추가 질문",
+    "cardPosition": "추가 카드"
+  },
+  "whatsNew": {
+    "badge": "새 기능",
+    "title": "이제 추가 질문을 할 수 있어요",
+    "body": "리딩이 끝난 뒤 같은 카드에 대해 최대 3번까지 더 질문할 수 있어요. 카드를 한 장 더 뽑아 함께 답을 들을 수도 있어요.",
+    "screenshotAlt": "추가 질문 화면",
+    "gotIt": "알겠어요",
+    "close": "닫기",
+    "support": "이 사이트는 무료이고 광고가 없어요. 도움이 되었다면 커피 한 잔으로 응원해 주세요 ☕"
   }
 }

@@ -11,7 +11,9 @@ export type ReadingErrorCode =
   | "SERVICE_ERROR"
   | "SERVICE_BUSY"
   | "RATE_LIMITED"
-  | "UNKNOWN_ERROR";
+  | "UNKNOWN_ERROR"
+  | "INVALID_REQUEST"
+  | "FOLLOW_UP_LIMIT";
 
 const KNOWN_CODES: ReadingErrorCode[] = [
   "MODEL_UNAVAILABLE",
@@ -20,6 +22,8 @@ const KNOWN_CODES: ReadingErrorCode[] = [
   "SERVICE_BUSY",
   "RATE_LIMITED",
   "UNKNOWN_ERROR",
+  "INVALID_REQUEST",
+  "FOLLOW_UP_LIMIT",
 ];
 
 export interface ReadingErrorInfo {
