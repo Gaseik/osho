@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
 import { CARD_DETAILS } from "../data/cardDetails";
 import { SPREAD_DETAILS } from "../data/spreadDetails";
+import { SITE_URL } from "../lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://osho-wk7j.vercel.app";
+  const baseUrl = SITE_URL;
 
   const cards = CARD_DETAILS.map((card) => ({
     url: `${baseUrl}/cards/${card.slug}`,
