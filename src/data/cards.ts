@@ -273,7 +273,7 @@ export const CARD_DETAILS: CardDetail[] = [
   // ============================================
   {
     id: 23,
-    slug: "fire-ace",
+    slug: "the-source",
     name: "The Source",
     nameZh: "源頭",
     suit: "fire",
