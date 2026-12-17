@@ -49,7 +49,13 @@ export function getSpreadLang(lang: string): 'en' | 'zh' | 'ko' | 'ja' {
 
 const SUPPORTED_LANGS = ['zh-TW', 'en', 'ja', 'ko'];
 const DEFAULT_LANG = 'zh-TW';
-const CRAWLER_UA = /bot|crawler|spider|slurp|bingpreview|facebookexternalhit/i;
+const CRAWLER_UA = /bot|crawler|spider|slurp|bingpreview|facebookexternalhit|google-inspectiontool/i;
+// CUBOT is an Android phone brand, not a crawler.
+const NOT_CRAWLER_UA = /cubot/i;
+
+function isCrawler(userAgent: string) {
+  return CRAWLER_UA.test(userAgent) && !NOT_CRAWLER_UA.test(userAgent);
+}
 
 // The detector is not registered as a plugin: Node 21+ also defines
 // navigator.language ("en-US"), which made the server render English.
@@ -68,7 +74,8 @@ i18n
 
 /**
  * Switch to the visitor's saved or browser language. Call after hydration.
- * Crawlers keep the default language, matching the HTML and its metadata.
+ * Crawlers ignore the browser language, so they keep the default one and
+ * match the HTML and its metadata. A saved choice always wins.
  */
 export function applyVisitorLanguage() {
   const detector = new LanguageDetector(i18n.services, {
@@ -78,8 +85,9 @@ export function applyVisitorLanguage() {
   });
   i18n.on('languageChanged', (lng) => detector.cacheUserLanguage(lng));
 
-  if (CRAWLER_UA.test(navigator.userAgent)) return;
-  const detected = detector.detect();
+  const detected = detector.detect(
+    isCrawler(navigator.userAgent) ? ['localStorage'] : undefined
+  );
   if (detected?.length) i18n.changeLanguage(detected as string);
 }
 
