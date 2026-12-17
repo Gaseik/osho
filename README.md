@@ -2,7 +2,7 @@
 
 A free, full-featured online Zen tarot card reading platform inspired by Osho Zen Tarot. Features AI-powered interpretations, an interactive card-drawing experience with smooth 3D animations, 9 spread types, and a guided reading flow — all wrapped in a dark mystical UI with bilingual support.
 
-**Live:** [https://osho-wk7j.vercel.app](https://osho-wk7j.vercel.app)
+**Live:** [https://osho-tarot.vercel.app](https://osho-tarot.vercel.app)
 
 ## Features
 

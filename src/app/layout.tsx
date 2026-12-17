@@ -5,10 +5,13 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import I18nProvider from "../components/I18nProvider";
 import Footer from "../components/Footer";
 import WhatsNewModal from "../components/WhatsNewModal";
+import { SITE_URL } from "../lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://osho-wk7j.vercel.app"),
+  metadataBase: new URL(SITE_URL),
+  // "./" resolves to each page's own path, so every route gets a self-canonical.
+  alternates: { canonical: "./" },
   title: "洞見 | 線上塔羅牌/奧修卡 | 面對你真實的聲音",
   description:
     "免費線上塔羅牌與奧修禪卡抽牌，AI 即時解讀你的牌面。面對你真實的聲音，探索內在智慧。Free online Tarot & Osho Zen card reading with AI interpretation.",
@@ -28,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "洞見 | 線上塔羅牌/奧修卡 | 面對你真實的聲音",
     description: "免費線上塔羅牌與奧修禪卡抽牌，AI 即時解讀。面對你真實的聲音。",
-    url: "https://osho-wk7j.vercel.app",
+    url: "./",
     type: "website",
   },
   twitter: {

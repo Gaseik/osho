@@ -48,22 +48,47 @@ export function getSpreadLang(lang: string): 'en' | 'zh' | 'ko' | 'ja' {
 }
 
 const SUPPORTED_LANGS = ['zh-TW', 'en', 'ja', 'ko'];
+const DEFAULT_LANG = 'zh-TW';
+const CRAWLER_UA = /bot|crawler|spider|slurp|bingpreview|facebookexternalhit|google-inspectiontool/i;
+// CUBOT is an Android phone brand, not a crawler.
+const NOT_CRAWLER_UA = /cubot/i;
 
+function isCrawler(userAgent: string) {
+  return CRAWLER_UA.test(userAgent) && !NOT_CRAWLER_UA.test(userAgent);
+}
+
+// The detector is not registered as a plugin: Node 21+ also defines
+// navigator.language ("en-US"), which made the server render English.
+// Server and first client render both use DEFAULT_LANG so hydration matches.
 i18n
-  .use(LanguageDetector)
   .use(initReactI18next)
   .init({
     resources,
-    fallbackLng: 'zh-TW',
+    lng: DEFAULT_LANG,
+    fallbackLng: DEFAULT_LANG,
     supportedLngs: SUPPORTED_LANGS,
-    detection: {
-      order: ['localStorage', 'navigator'],
-      lookupLocalStorage: 'i18nextLng',
-      caches: ['localStorage'],
-    },
     interpolation: {
       escapeValue: false // react already safes from xss
     }
   });
+
+/**
+ * Switch to the visitor's saved or browser language. Call after hydration.
+ * Crawlers ignore the browser language, so they keep the default one and
+ * match the HTML and its metadata. A saved choice always wins.
+ */
+export function applyVisitorLanguage() {
+  const detector = new LanguageDetector(i18n.services, {
+    order: ['localStorage', 'navigator'],
+    lookupLocalStorage: 'i18nextLng',
+    caches: ['localStorage'],
+  });
+  i18n.on('languageChanged', (lng) => detector.cacheUserLanguage(lng));
+
+  const detected = detector.detect(
+    isCrawler(navigator.userAgent) ? ['localStorage'] : undefined
+  );
+  if (detected?.length) i18n.changeLanguage(detected as string);
+}
 
 export default i18n;
