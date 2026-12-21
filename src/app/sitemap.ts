@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...entries([""], 1.0),
     ...entries(["/reading", "/tarot"], 0.9),
+    ...entries(["/reading/spreads"], 0.8),
     ...entries(["/cards", "/spreads", "/tarot/cards", "/tarot/spreads"], 0.8),
     ...entries(
       ["/tarot/single", "/tarot/three-card", "/tarot/celtic-cross", "/tarot/relationship"],

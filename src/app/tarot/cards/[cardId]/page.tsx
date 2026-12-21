@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../../../lib/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import LanguageSwitcher from "../../../../components/LanguageSwitcher";
@@ -23,8 +24,10 @@ export async function generateMetadata({
   if (!card) return {};
 
   return {
-    title: `${card.name.zh}（${card.name.en}）| 洞見 塔羅牌意`,
-    description: `${card.name.zh}（${card.name.en}）的塔羅牌意解讀，包含正位與逆位含義。關鍵字：${card.keywords.zh.join("、")}。`,
+    ...pageMetadata(
+      `${card.name.zh}（${card.name.en}）| 洞見 塔羅牌意`,
+      `${card.name.zh}（${card.name.en}）的塔羅牌意解讀，包含正位與逆位含義。關鍵字：${card.keywords.zh.join("、")}。`
+    ),
     keywords: [
       card.name.zh,
       card.name.en,
@@ -33,10 +36,6 @@ export async function generateMetadata({
       "tarot card meaning",
       ...card.keywords.en,
     ],
-    openGraph: {
-      title: `${card.name.zh}（${card.name.en}）| 洞見`,
-      description: `${card.name.zh}的塔羅牌意解讀與正逆位含義`,
-    },
   };
 }
 

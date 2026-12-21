@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../../../lib/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import LanguageSwitcher from "../../../../components/LanguageSwitcher";
@@ -22,8 +23,10 @@ export async function generateMetadata({
   if (!spread) return {};
 
   return {
-    title: `${spread.name.zh}（${spread.name.en}）| 洞見 塔羅牌陣`,
-    description: `${spread.name.zh}（${spread.name.en}）牌陣介紹。${spread.count} 張牌，${spread.desc.zh}`,
+    ...pageMetadata(
+      `${spread.name.zh}（${spread.name.en}）| 洞見 塔羅牌陣`,
+      `${spread.name.zh}（${spread.name.en}）牌陣介紹。${spread.count} 張牌，${spread.desc.zh}`
+    ),
     keywords: [
       spread.name.zh,
       spread.name.en,
@@ -31,10 +34,6 @@ export async function generateMetadata({
       "tarot spread",
       "韋特塔羅",
     ],
-    openGraph: {
-      title: `${spread.name.zh}（${spread.name.en}）| 洞見`,
-      description: `${spread.name.zh}牌陣介紹與使用指南`,
-    },
   };
 }
 

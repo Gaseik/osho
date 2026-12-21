@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "../../lib/site";
 
 export const metadata: Metadata = pageMetadata(
-  "聯繫我們 | 洞見",
+  "聯絡我們 | 洞見",
   "對洞見有任何問題或建議，歡迎留言給我們。"
 );
 

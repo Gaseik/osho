@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/site";
 import Image from "next/image";
 import Link from "next/link";
 import LanguageSwitcher from "../../components/LanguageSwitcher";
 import { CARD_DETAILS, getCardImagePath, getSuitLabel } from "../../data/cardDetails";
 
 export const metadata: Metadata = {
-  title: "79 張禪卡牌意百科 | 洞見",
-  description:
-    "完整 79 張奧修禪卡牌意百科，包含大阿爾克納、火、水、雲、彩虹牌組。中英雙語。",
+  ...pageMetadata(
+    "79 張禪卡牌意百科 | 洞見",
+    "完整 79 張奧修禪卡牌意百科，包含大阿爾克納、火、水、雲、彩虹牌組。中英雙語。"
+  ),
   keywords: [
     "奧修禪卡",
     "禪卡牌意",
@@ -16,10 +18,6 @@ export const metadata: Metadata = {
     "塔羅牌意",
     "禪卡總覽",
   ],
-  openGraph: {
-    title: "79 張禪卡牌意百科 | 洞見",
-    description: "完整 79 張奧修禪卡牌意百科，包含大阿爾克納、火、水、雲、彩虹牌組。中英雙語。",
-  },
 };
 
 const SUIT_ORDER = ["major", "fire", "water", "clouds", "rainbows"] as const;

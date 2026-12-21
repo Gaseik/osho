@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/site";
 import Link from "next/link";
 import LanguageSwitcher from "../../components/LanguageSwitcher";
 import { SPREAD_DETAILS } from "../../data/spreadDetails";
 
 export const metadata: Metadata = {
-  title: "9 種禪卡牌陣介紹 | 洞見",
-  description:
-    "單牌、時間之流、兩人關聯、二擇一、鑽石、鑰匙、鏡子等 9 種牌陣詳細介紹與使用建議。",
+  ...pageMetadata(
+    "9 種禪卡牌陣介紹 | 洞見",
+    "單牌、時間之流、兩人關聯、二擇一、鑽石、鑰匙、鏡子等 9 種牌陣詳細介紹與使用建議。"
+  ),
   keywords: [
     "奧修禪卡牌陣",
     "禪卡牌陣",
@@ -14,10 +16,6 @@ export const metadata: Metadata = {
     "osho zen tarot spread",
     "塔羅牌陣",
   ],
-  openGraph: {
-    title: "9 種禪卡牌陣介紹 | 洞見",
-    description: "單牌、時間之流、兩人關聯、二擇一、鑽石、鑰匙、鏡子等 9 種牌陣詳細介紹與使用建議。",
-  },
 };
 
 export default function SpreadsPage() {
