@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../../lib/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import LanguageSwitcher from "../../../components/LanguageSwitcher";
@@ -18,8 +19,10 @@ export async function generateMetadata({
   if (!spread) return {};
 
   return {
-    title: `${spread.name}（${spread.nameEn}）| 洞見 牌陣介紹`,
-    description: `${spread.name}（${spread.nameEn}）牌陣介紹。${spread.count} 張牌，${spread.desc}。免費線上奧修禪卡抽牌。`,
+    ...pageMetadata(
+      `${spread.name}（${spread.nameEn}）| 洞見 牌陣介紹`,
+      `${spread.name}（${spread.nameEn}）牌陣介紹。${spread.count} 張牌，${spread.desc}。免費線上奧修禪卡抽牌。`
+    ),
     keywords: [
       spread.name,
       spread.nameEn,
@@ -27,10 +30,6 @@ export async function generateMetadata({
       "禪卡牌陣",
       "osho zen tarot spread",
     ],
-    openGraph: {
-      title: `${spread.name}（${spread.nameEn}）| 洞見`,
-      description: `${spread.name}牌陣介紹與使用指南`,
-    },
   };
 }
 

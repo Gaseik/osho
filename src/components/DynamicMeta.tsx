@@ -16,6 +16,8 @@ function getMetaKey(pathname: string): string | null {
   if (pathname === "/tarot/cards") return "tarotCards";
   if (pathname === "/tarot/spreads") return "tarotSpreads";
   if (pathname === "/records") return "records";
+  // /reading/spreads has its own server-rendered meta
+  if (pathname === "/reading/spreads") return null;
   if (
     pathname === "/reading" ||
     pathname.startsWith("/reading/")

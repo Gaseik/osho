@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../../lib/site";
 import { notFound } from "next/navigation";
 import LanguageSwitcher from "../../../components/LanguageSwitcher";
 import CardDetailContent from "../../../components/CardDetailContent";
@@ -22,8 +23,10 @@ export async function generateMetadata({
     zhTW.cardKeywords[String(card.id) as keyof typeof zhTW.cardKeywords] ?? "";
 
   return {
-    title: `${card.nameZh}（${card.name}）| 洞見 牌意百科`,
-    description: `${card.nameZh}（${card.name}）的牌意百科與啟示。${keywordsZh}。免費線上奧修禪卡抽牌。`,
+    ...pageMetadata(
+      `${card.nameZh}（${card.name}）| 洞見 牌意百科`,
+      `${card.nameZh}（${card.name}）的牌意百科與啟示。${keywordsZh}。免費線上奧修禪卡抽牌。`
+    ),
     keywords: [
       card.nameZh,
       card.name,
@@ -32,10 +35,6 @@ export async function generateMetadata({
       "osho zen tarot",
       ...card.keywords,
     ],
-    openGraph: {
-      title: `${card.nameZh}（${card.name}）| 洞見`,
-      description: `${card.nameZh}的牌意百科與生活啟示`,
-    },
   };
 }
 
